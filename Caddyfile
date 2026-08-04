@@ -1,0 +1,12 @@
+# 以 PUBLIC_BASE_URL 網域自動簽發憑證,僅轉發 LINE webhook 與健康檢查
+{$PUBLIC_BASE_URL} {
+	handle /webhook/line {
+		reverse_proxy line-webhook:8000
+	}
+	handle /healthz {
+		reverse_proxy line-webhook:8000
+	}
+	handle {
+		respond 404
+	}
+}

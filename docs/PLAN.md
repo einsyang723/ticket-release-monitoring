@@ -85,13 +85,14 @@
 
 ## Phase 6 — 容器化與部署
 
-- [ ] `Dockerfile`(python slim base,非 root 使用者執行)
-- [ ] `docker-compose.yml`:四個 service —— `discord-bot`、`line-webhook`(uvicorn)、`scraper`、`caddy`(反向代理,對外 443 → line-webhook:8000),共用掛載的 SQLite volume 與 `.env`
-- [ ] `Caddyfile`:以 `PUBLIC_BASE_URL` 網域自動簽發憑證,僅轉發 `/webhook/line` 與 `/healthz`
-- [ ] 所有 service 設 `restart: unless-stopped`
-- [ ] `README.md`:本機開發(含 ngrok 流程)、環境變數說明、LINE Console 設定、VPS 部署步驟(DNS 指向 → docker compose up -d → 到 LINE Console 更新正式 webhook URL 並 Verify)
+- [x] `Dockerfile`(python slim base,非 root 使用者執行)
+- [x] `docker-compose.yml`:四個 service —— `discord-bot`、`line-webhook`(uvicorn)、`scraper`、`caddy`(反向代理,對外 443 → line-webhook:8000),共用掛載的 SQLite volume 與 `.env`
+- [x] `Caddyfile`:以 `PUBLIC_BASE_URL` 網域自動簽發憑證,僅轉發 `/webhook/line` 與 `/healthz`
+- [x] 所有 service 設 `restart: unless-stopped`
+- [x] `README.md`:本機開發(含 ngrok 流程)、環境變數說明、LINE Console 設定、VPS 部署步驟(DNS 指向 → docker compose up -d → 到 LINE Console 更新正式 webhook URL 並 Verify)
 
 **驗收條件**:全新環境只靠 README 步驟即可啟動整套服務;LINE Console 的 webhook Verify 通過;重啟容器後訂閱資料不遺失。
+> 完成摘要:映像可建置且容器內三個進入點 import 正常、compose 設定驗證通過;**VPS 部署與 LINE Verify 需開發者手動驗收**。
 
 ## Phase 7 — 實測驗證(開發者主導,AI 協助修正)
 

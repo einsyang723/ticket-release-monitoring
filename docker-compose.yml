@@ -1,0 +1,49 @@
+services:
+  discord-bot:
+    build: .
+    command: python -m notifier.channels.discord_bot.main
+    env_file: .env
+    environment:
+      DATABASE_PATH: /data/notifier.db
+    volumes:
+      - notifier-data:/data
+    restart: unless-stopped
+
+  line-webhook:
+    build: .
+    command: uvicorn notifier.channels.line_webhook.main:app --host 0.0.0.0 --port 8000
+    env_file: .env
+    environment:
+      DATABASE_PATH: /data/notifier.db
+    volumes:
+      - notifier-data:/data
+    restart: unless-stopped
+
+  scraper:
+    build: .
+    command: python -m notifier.scraper.main
+    env_file: .env
+    environment:
+      DATABASE_PATH: /data/notifier.db
+    volumes:
+      - notifier-data:/data
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2
+    ports:
+      - "80:80"
+      - "443:443"
+    env_file: .env
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - line-webhook
+    restart: unless-stopped
+
+volumes:
+  notifier-data:
+  caddy-data:
+  caddy-config:

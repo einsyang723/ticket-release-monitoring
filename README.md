@@ -78,6 +78,36 @@ ngrok http 8000
 
 每次重啟 ngrok 網址都會變,需回 LINE Console 更新 Webhook URL。
 
+## VPS 部署(Docker Compose)
+
+需求:一台有公網 IP 的 VPS、一個網域、Docker 與 Docker Compose plugin。
+
+1. **DNS 指向**:在 DNS 服務商將網域(例如 `notify.example.com`)的 A 記錄指向 VPS IP。
+2. **準備環境**:
+   ```bash
+   git clone <本專案> && cd ticket-release-monitoring
+   cp .env.example .env
+   # 編輯 .env:填入三組 token,並設定
+   # PUBLIC_BASE_URL=notify.example.com   (只填網域,不含 https://)
+   ```
+3. **啟動**:
+   ```bash
+   docker compose up -d --build
+   docker compose logs -f     # 確認四個 service 正常
+   ```
+   Caddy 會自動為 `PUBLIC_BASE_URL` 網域簽發 Let's Encrypt 憑證,
+   並僅轉發 `/webhook/line` 與 `/healthz` 到 line-webhook。
+4. **更新 LINE webhook**:到 LINE Developers Console 將 Webhook URL 改為
+   `https://notify.example.com/webhook/line`,按 **Verify** 應顯示 Success。
+5. **驗證**:
+   ```bash
+   curl https://notify.example.com/healthz    # {"status":"ok"}
+   ```
+   Discord 端對 bot 下 `/subscribe`,LINE 端傳「訂閱 <網址>」確認流程完整。
+
+四個 service 皆設 `restart: unless-stopped`;SQLite 存在 `notifier-data` volume,
+重啟或重建容器後訂閱資料不遺失。
+
 ## 專案結構與開發規範
 
 見 [docs/CLAUDE.md](docs/CLAUDE.md) 與 [docs/PLAN.md](docs/PLAN.md)。
