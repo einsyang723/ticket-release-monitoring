@@ -38,12 +38,13 @@
 
 ## Phase 2 — 共用訂閱邏輯(通道無關)
 
-- [ ] `core/subscriptions.py`:實作 `subscribe(user, url)`、`list_subscriptions(user)`、`unsubscribe(user, ref)` —— 含網址驗證(僅接受 tixCraft 售票頁)、upsert event、重複訂閱處理、最後一位訂閱者退訂時將 event 標記 inactive
-- [ ] users 的取得或建立:`get_or_create_user(channel, channel_user_id)`
-- [ ] 錯誤以自訂例外表達(InvalidUrl、AlreadySubscribed、NotFound),由通道層轉成各自的訊息文案
-- [ ] 單元測試:上述所有情境(用暫存 SQLite)
+- [x] `core/subscriptions.py`:實作 `subscribe(user, url)`、`list_subscriptions(user)`、`unsubscribe(user, ref)` —— 含網址驗證(僅接受 tixCraft 售票頁)、upsert event、重複訂閱處理、最後一位訂閱者退訂時將 event 標記 inactive
+- [x] users 的取得或建立:`get_or_create_user(channel, channel_user_id)`
+- [x] 錯誤以自訂例外表達(InvalidUrl、AlreadySubscribed、NotFound),由通道層轉成各自的訊息文案
+- [x] 單元測試:上述所有情境(用暫存 SQLite)
 
 **驗收條件**:`pytest` 全綠;此模組不 import 任何 discord/line 套件。
+> 完成摘要:通道無關的訂閱邏輯與 13 項測試完成,含 event 重啟時清除舊快照避免誤報。
 
 ## Phase 3 — Discord Bot(Gateway + slash commands)
 
