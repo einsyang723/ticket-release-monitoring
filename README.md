@@ -42,6 +42,35 @@ uv run python -m notifier.scraper.main --once --url "https://tixcraft.com/activi
 | `NOTIFY_COOLDOWN_SECONDS` | 同票區重複通知冷卻秒數,預設 300 |
 | `WEBHOOK_PORT` | LINE webhook 伺服器埠號,預設 8000 |
 | `PUBLIC_BASE_URL` | 正式環境 https 網域(Caddy 用),本機開發留空 |
+| `TIXCRAFT_COOKIES_FILE` | 選配:瀏覽器匯出的 cookies.txt 路徑(見下節),留空則不帶 cookies |
+
+## tixCraft cookies 設定(建議)
+
+tixCraft 對部分頁面(activity/game、ticket/area)要求登入 session,
+無 cookies 的請求會收到 401。設定方式:
+
+1. 用 Chrome 登入 <https://tixcraft.com>。
+2. 安裝 [Open Cookies.txt](https://chromewebstore.google.com/detail/open-cookiestxt/gdocmgbfkjnnpapoeobnolbbkoibbcif)
+   之類的擴充功能,將 tixcraft.com 的 cookies 匯出成 Netscape 格式的 `cookies.txt`
+   (匯出後即可停用或移除擴充功能)。
+3. 把檔案放到專案目錄(已被 `.gitignore` 排除者為佳,例如 `data/tixcraft_cookies.txt`),
+   在 `.env` 設定 `TIXCRAFT_COOKIES_FILE=./data/tixcraft_cookies.txt`。
+4. cookies 過期時重新匯出覆蓋即可,監控迴圈每次抓取都會重讀檔案,不需重啟。
+
+> 這是使用你自己的登入 session,僅用於「讀取」票區頁面;本專案不做任何自動下單或繞過驗證的行為。
+
+## Discord Bot 建立步驟
+
+1. 到 <https://discord.com/developers/applications> 登入,點 **New Application** 建立應用程式。
+2. 左側 **Bot** 頁點 **Reset Token** 取得 bot token → 填入 `.env` 的 `DISCORD_BOT_TOKEN`。
+   本 bot 只用 slash commands 與 DM,**不需開啟任何 Privileged Gateway Intents**(Presence / Server Members / Message Content 都保持關閉)。
+3. 左側 **OAuth2 → URL Generator**:
+   - **Scopes** 勾選 `bot` 與 `applications.commands`。
+   - **Bot Permissions** 勾選 `Send Messages` 即可。
+   - 複製產生的 URL,在瀏覽器開啟並選擇你的測試伺服器完成邀請。
+4. 啟動 bot(`uv run python -m notifier.channels.discord_bot.main`)後,在測試伺服器輸入 `/` 應可看到 `/subscribe`、`/list`、`/unsubscribe` 三個指令。
+   > slash commands 全域註冊後可能需要幾分鐘才會出現;若沒看到,重新整理 Discord 或稍等再試。
+5. 通知是透過 **DM** 送達:訂閱者必須與 bot 在同一伺服器,且未關閉「允許來自伺服器成員的私人訊息」,否則會收不到推播。
 
 ## LINE Developers Console 設定步驟
 

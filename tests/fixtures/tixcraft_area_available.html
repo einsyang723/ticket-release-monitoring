@@ -1,14 +1,19 @@
 <!DOCTYPE html>
-<!-- 假設性 fixture:依 tixCraft 票區頁常見結構撰寫,尚未以真實頁面快照驗證。 -->
+<!-- 依真實 tixCraft /ticket/area/ 頁結構撰寫:
+     可購買票區的連結存在 script 的 areaUrlList,<a> 本身無 href。 -->
 <html lang="zh-TW">
-<head><title>週華健 2026 台北演唱會</title></head>
+<head><title>週華健 2026 台北演唱會｜tixCraft tixCraft</title></head>
 <body>
+<h2 class="activityT title">週華健 2026 台北演唱會</h2>
 <div class="zone area-list">
-  <ul class="area-list">
-    <li id="a1"><a href="#">紅2A區 4,880 <font color="#FF0000">剩餘 12</font></a></li>
-    <li id="a2"><a href="#">黃2C區 3,880 熱賣中</a></li>
-    <li id="a3"><a href="#">綠3F區 2,880 <font color="#FF0000">剩餘 3</font></a></li>
+  <ul class="area-list" id="group_1">
+    <li><a id="a1">紅2A區 4,880 <font color="#FF0000">剩餘 12</font></a></li>
+    <li><a id="a2">黃2C區 3,880 熱賣中</a></li>
+    <li><a id="a3">綠3F區 2,880 <font color="#FF0000">剩餘 3</font></a></li>
   </ul>
 </div>
+<script>
+var areaUrlList = {'a1': '/ticket/ticket/26_emil/19632/1/22', 'a2': '/ticket/ticket/26_emil/19632/1/23', 'a3': '/ticket/ticket/26_emil/19632/1/24'};
+</script>
 </body>
 </html>

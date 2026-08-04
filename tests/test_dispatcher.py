@@ -145,6 +145,33 @@ async def test_poll_event_first_poll_no_notify(conn):
     assert d.sent == []
 
 
+async def test_poll_event_empty_parse_keeps_snapshot(conn):
+    """解析不到票區時保留舊快照,避免後續漏報。"""
+    event_id = await _setup_subscribers(conn)
+    soldout_state = {"紅2A區": "sold_out"}
+    await conn.execute(
+        "UPDATE events SET last_state = ? WHERE id = ?",
+        (json.dumps(soldout_state, ensure_ascii=False), event_id),
+    )
+    await conn.commit()
+
+    d = FakeNotifier()
+    async with conn.execute(
+        "SELECT id, platform, url, title, last_state FROM events WHERE id = ?", (event_id,)
+    ) as cur:
+        row = await cur.fetchone()
+    await poll_event(
+        conn,
+        FakeScraper("<html><body>維護中</body></html>"),
+        Dispatcher({"discord": d}),
+        CooldownTracker(300),
+        row,
+    )
+    assert d.sent == []
+    async with conn.execute("SELECT last_state FROM events WHERE id = ?", (event_id,)) as cur:
+        assert json.loads((await cur.fetchone())["last_state"]) == soldout_state
+
+
 def test_backoff_exponential_and_reset():
     b = EventBackoff(base_seconds=60)
     b.record_failure(now=0.0)

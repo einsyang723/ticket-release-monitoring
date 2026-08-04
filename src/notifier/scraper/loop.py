@@ -61,6 +61,17 @@ async def poll_event(
     new_state = scraper.parse(html)
     old_state = json.loads(row["last_state"]) if row["last_state"] else None
 
+    if not new_state and old_state:
+        # 解析不到任何票區(尚未開賣、頁面改版或暫時錯誤):
+        # 保留舊快照,避免下一輪把「售完→可購買」誤判成「新票區」而漏報
+        logger.warning("event=%s 解析不到票區,保留舊快照不更新", row["id"])
+        await conn.execute(
+            "UPDATE events SET last_checked_at = ? WHERE id = ?",
+            (datetime.now(UTC).isoformat(), row["id"]),
+        )
+        await conn.commit()
+        return
+
     title = row["title"]
     if not title:
         title = scraper.parse_title(html)
@@ -96,7 +107,7 @@ async def run_loop() -> None:
     """監控迴圈進入點,直到程序被中止。"""
     settings = get_settings()
     conn = await db.connect(settings.database_path)
-    scraper = TixcraftScraper()
+    scraper = TixcraftScraper(cookies_file=settings.tixcraft_cookies_file)
     dispatcher = Dispatcher(
         {
             "discord": DiscordNotifier(settings.discord_bot_token),

@@ -9,6 +9,7 @@ import logging
 
 import httpx
 
+from notifier.config import get_settings
 from notifier.scraper.tixcraft import TixcraftScraper
 
 logger = logging.getLogger(__name__)
@@ -16,7 +17,7 @@ logger = logging.getLogger(__name__)
 
 async def run_once(url: str) -> None:
     """對單一網址跑一次抓取並印出解析結果。"""
-    scraper = TixcraftScraper()
+    scraper = TixcraftScraper(cookies_file=get_settings().tixcraft_cookies_file)
     try:
         html = await scraper.fetch(url)
     except httpx.HTTPError as exc:

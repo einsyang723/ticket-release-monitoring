@@ -1,14 +1,19 @@
 <!DOCTYPE html>
-<!-- 假設性 fixture:依 tixCraft 票區頁常見結構撰寫,尚未以真實頁面快照驗證。 -->
+<!-- 依真實 tixCraft /ticket/area/ 頁結構撰寫:
+     全數售完時 areaUrlList 為空,票區為純文字 li(無 <a>)。 -->
 <html lang="zh-TW">
-<head><title>週華健 2026 台北演唱會</title></head>
+<head><title>週華健 2026 台北演唱會｜tixCraft tixCraft</title></head>
 <body>
+<h2 class="activityT title">週華健 2026 台北演唱會</h2>
 <div class="zone area-list">
-  <ul class="area-list">
-    <li id="a1">紅2A區 4,880 已售完</li>
-    <li id="a2">黃2C區 3,880 已售完</li>
-    <li id="a3">綠3F區 2,880 已售完</li>
+  <ul class="area-list" id="group_1">
+    <li>紅2A區 4,880 已售完</li>
+    <li>黃2C區 3,880 選購一空</li>
+    <li>綠3F區 2,880 已售完</li>
   </ul>
 </div>
+<script>
+var areaUrlList = {};
+</script>
 </body>
 </html>

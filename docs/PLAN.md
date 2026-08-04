@@ -34,7 +34,11 @@
 - [x] 單元測試:parser 三種頁面、diff 各種轉換情境、冷卻邏輯(全部離線可跑)
 
 **驗收條件**:`pytest` 全綠;提供 `python -m notifier.scraper.main --once --url <URL>` 可對單一網址跑一次抓取並印出解析結果。
-> 完成摘要:parser/diff/冷卻邏輯與 18 項離線測試全綠;`--once` CLI 可執行,但真實頁面因反爬回 401,已列入待開發者處理事項。
+> 完成摘要:parser/diff/冷卻邏輯與離線測試全綠;`--once` CLI 可執行。
+> 後續更新:參考 AnselCh/ticket_refresh 與 wooooody98/ticket-bot-public(僅其 parser)後,
+> parser 已依真實票區頁結構校正(areaUrlList 連結對照、多語售完字樣、disabled 判斷),
+> fixtures 改為真實結構;401 問題以 `TIXCRAFT_COOKIES_FILE`(瀏覽器匯出 cookies)解決,
+> 步驟見 README。仍建議開發者以登入後的真實頁面快照做最終驗證。
 
 ## Phase 2 — 共用訂閱邏輯(通道無關)
 

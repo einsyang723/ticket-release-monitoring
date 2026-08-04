@@ -19,6 +19,9 @@ class Settings(BaseSettings):
     notify_cooldown_seconds: int = 300
     webhook_port: int = 8000
     public_base_url: str = ""
+    # 瀏覽器匯出的 Netscape 格式 cookies.txt 路徑(選配);
+    # tixCraft 部分頁面需要登入 session 才能存取,留空則不帶 cookies
+    tixcraft_cookies_file: str = ""
 
     @field_validator("poll_interval_seconds")
     @classmethod
