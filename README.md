@@ -137,6 +137,10 @@ ngrok http 8000
 四個 service 皆設 `restart: unless-stopped`;SQLite 存在 `notifier-data` volume,
 重啟或重建容器後訂閱資料不遺失。
 
+## 手動驗收清單
+
+需要真實憑證/外部服務的測試步驟(含模擬清票的 SQL)整理在 [docs/TESTING.md](docs/TESTING.md),照順序執行即可。
+
 ## 專案結構與開發規範
 
 見 [docs/CLAUDE.md](docs/CLAUDE.md) 與 [docs/PLAN.md](docs/PLAN.md)。
