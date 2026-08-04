@@ -1,0 +1,56 @@
+{
+  "follow": {
+    "type": "follow",
+    "webhookEventId": "evt-follow-001",
+    "replyToken": "reply-token-follow",
+    "source": {"type": "user", "userId": "U1234567890abcdef"}
+  },
+  "message_subscribe": {
+    "type": "message",
+    "webhookEventId": "evt-msg-001",
+    "replyToken": "reply-token-sub",
+    "source": {"type": "user", "userId": "U1234567890abcdef"},
+    "message": {"type": "text", "id": "m1", "text": "訂閱 https://tixcraft.com/activity/detail/27_westlife"}
+  },
+  "message_subscribe_invalid": {
+    "type": "message",
+    "webhookEventId": "evt-msg-002",
+    "replyToken": "reply-token-sub-bad",
+    "source": {"type": "user", "userId": "U1234567890abcdef"},
+    "message": {"type": "text", "id": "m2", "text": "訂閱 https://kktix.com/events/foo"}
+  },
+  "message_list": {
+    "type": "message",
+    "webhookEventId": "evt-msg-003",
+    "replyToken": "reply-token-list",
+    "source": {"type": "user", "userId": "U1234567890abcdef"},
+    "message": {"type": "text", "id": "m3", "text": "清單"}
+  },
+  "message_cancel": {
+    "type": "message",
+    "webhookEventId": "evt-msg-004",
+    "replyToken": "reply-token-cancel",
+    "source": {"type": "user", "userId": "U1234567890abcdef"},
+    "message": {"type": "text", "id": "m4", "text": "取消 1"}
+  },
+  "message_unknown": {
+    "type": "message",
+    "webhookEventId": "evt-msg-005",
+    "replyToken": "reply-token-unknown",
+    "source": {"type": "user", "userId": "U1234567890abcdef"},
+    "message": {"type": "text", "id": "m5", "text": "哈囉你好"}
+  },
+  "unfollow": {
+    "type": "unfollow",
+    "webhookEventId": "evt-unfollow-001",
+    "source": {"type": "user", "userId": "U1234567890abcdef"}
+  },
+  "message_redelivery": {
+    "type": "message",
+    "webhookEventId": "evt-msg-001",
+    "replyToken": "reply-token-redelivery",
+    "source": {"type": "user", "userId": "U1234567890abcdef"},
+    "deliveryContext": {"isRedelivery": true},
+    "message": {"type": "text", "id": "m1", "text": "訂閱 https://tixcraft.com/activity/detail/27_westlife"}
+  }
+}

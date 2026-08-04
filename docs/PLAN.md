@@ -57,18 +57,19 @@
 
 ## Phase 4 — LINE Webhook 伺服器
 
-- [ ] `channels/line_webhook/signature.py`:HMAC-SHA256 簽章驗證,含固定測試向量的單元測試(通過與拒絕)
-- [ ] `channels/line_webhook/main.py`:FastAPI app —— `POST /webhook/line`(先驗簽章,立即回 200,事件交背景處理)、`GET /healthz`
-- [ ] `channels/line_webhook/handlers.py`:
-  - [ ] `follow`:get_or_create_user(channel='line')並啟用,以 reply token 回覆歡迎與指令說明
-  - [ ] `unfollow`:將該 user 設為 inactive
-  - [ ] `message`(text):解析 `訂閱 <網址>` / `清單` / `取消 <編號>`,呼叫 core 邏輯,以 reply token 回覆;無法解析時回覆使用說明
-  - [ ] 以 `webhookEventId` 做事件去重(記憶體 LRU)
-- [ ] `tests/fixtures/` 加入 LINE webhook 事件 JSON 範例(follow / 各種 message / unfollow / 重送)
-- [ ] 單元測試:指令解析與 handler 行為(mock LINE reply API)
-- [ ] README 補「LINE Developers Console 設定步驟」與「本機用 ngrok/cloudflared 接 webhook 的步驟」(開發者手動作業)
+- [x] `channels/line_webhook/signature.py`:HMAC-SHA256 簽章驗證,含固定測試向量的單元測試(通過與拒絕)
+- [x] `channels/line_webhook/main.py`:FastAPI app —— `POST /webhook/line`(先驗簽章,立即回 200,事件交背景處理)、`GET /healthz`
+- [x] `channels/line_webhook/handlers.py`:
+  - [x] `follow`:get_or_create_user(channel='line')並啟用,以 reply token 回覆歡迎與指令說明
+  - [x] `unfollow`:將該 user 設為 inactive
+  - [x] `message`(text):解析 `訂閱 <網址>` / `清單` / `取消 <編號>`,呼叫 core 邏輯,以 reply token 回覆;無法解析時回覆使用說明
+  - [x] 以 `webhookEventId` 做事件去重(記憶體 LRU)
+- [x] `tests/fixtures/` 加入 LINE webhook 事件 JSON 範例(follow / 各種 message / unfollow / 重送)
+- [x] 單元測試:指令解析與 handler 行為(mock LINE reply API)
+- [x] README 補「LINE Developers Console 設定步驟」與「本機用 ngrok/cloudflared 接 webhook 的步驟」(開發者手動作業)
 
 **驗收條件**:`pytest` 全綠;本機以 uvicorn + ngrok 實測 —— 加好友收到歡迎訊息、`訂閱 <網址>` 成功寫入資料庫(users.channel = 'line')、`清單` 與 `取消` 正常、錯誤簽章的請求被拒回 400。
+> 完成摘要:webhook 伺服器、事件 handler、LRU 去重與 18 項測試完成;**ngrok 實測需開發者提供 LINE channel 憑證手動驗收**。
 
 ## Phase 5 — 監控迴圈與雙通道推播
 
