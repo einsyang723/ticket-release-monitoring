@@ -26,14 +26,15 @@
 
 ## Phase 1 — tixCraft 爬蟲與清票偵測(不含推播)
 
-- [ ] `scraper/base.py`:定義 `Scraper` 抽象介面 —— `fetch(url) -> str` 與 `parse(html) -> dict[str, SectionState]`
-- [ ] `tests/fixtures/`:建立至少三個 tixCraft 頁面 HTML 快照(有票 / 售完 / 部分可購買)。**若無法取得真實頁面,先以介面假設建立最小 fixtures,並在此標註待開發者補真實快照**
-- [ ] `scraper/tixcraft.py`:實作 parser(只吃 HTML 字串)與 fetch(httpx async、自訂 User-Agent、timeout)
-- [ ] diff 邏輯:比較新舊 `{票區: 狀態}`,輸出「轉為可購買」的票區清單
-- [ ] 冷卻去重邏輯:同 event 同票區在冷卻秒數內不重複產生事件
-- [ ] 單元測試:parser 三種頁面、diff 各種轉換情境、冷卻邏輯(全部離線可跑)
+- [x] `scraper/base.py`:定義 `Scraper` 抽象介面 —— `fetch(url) -> str` 與 `parse(html) -> dict[str, SectionState]`
+- [x] `tests/fixtures/`:建立至少三個 tixCraft 頁面 HTML 快照(有票 / 售完 / 部分可購買)。**⚠️ 待開發者補真實快照**:目前 fixtures 依 tixCraft 票區頁常見結構(`.area-list li`)假設撰寫;實測 tixCraft 的 detail/game 頁對非瀏覽器請求回 401(反爬保護),取得真實快照可能需要瀏覽器另存或 Playwright
+- [x] `scraper/tixcraft.py`:實作 parser(只吃 HTML 字串)與 fetch(httpx async、自訂 User-Agent、timeout)
+- [x] diff 邏輯:比較新舊 `{票區: 狀態}`,輸出「轉為可購買」的票區清單(首次輪詢與新出現票區不觸發,避免誤報)
+- [x] 冷卻去重邏輯:同 event 同票區在冷卻秒數內不重複產生事件
+- [x] 單元測試:parser 三種頁面、diff 各種轉換情境、冷卻邏輯(全部離線可跑)
 
 **驗收條件**:`pytest` 全綠;提供 `python -m notifier.scraper.main --once --url <URL>` 可對單一網址跑一次抓取並印出解析結果。
+> 完成摘要:parser/diff/冷卻邏輯與 18 項離線測試全綠;`--once` CLI 可執行,但真實頁面因反爬回 401,已列入待開發者處理事項。
 
 ## Phase 2 — 共用訂閱邏輯(通道無關)
 
