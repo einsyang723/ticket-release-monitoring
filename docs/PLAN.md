@@ -48,11 +48,12 @@
 
 ## Phase 3 — Discord Bot(Gateway + slash commands)
 
-- [ ] `channels/discord_bot/main.py`:bot 啟動、slash command 註冊、資料庫連線
-- [ ] `/subscribe <url>`、`/list`、`/unsubscribe <編號或url>`:全部呼叫 `core/subscriptions.py`,只負責參數解析與訊息文案(繁體中文)
-- [ ] 錯誤處理:非法網址、重複訂閱、查無訂閱皆回覆友善訊息
+- [x] `channels/discord_bot/main.py`:bot 啟動、slash command 註冊、資料庫連線
+- [x] `/subscribe <url>`、`/list`、`/unsubscribe <編號或url>`:全部呼叫 `core/subscriptions.py`,只負責參數解析與訊息文案(繁體中文)
+- [x] 錯誤處理:非法網址、重複訂閱、查無訂閱皆回覆友善訊息
 
 **驗收條件**:在測試伺服器中三個指令均可正常操作,資料庫內容正確(users.channel = 'discord');重開 bot 後資料仍在。
+> 完成摘要:bot 與三個 slash commands 實作完成、lint/import 通過;**測試伺服器實測需開發者提供 DISCORD_BOT_TOKEN 手動驗收**。
 
 ## Phase 4 — LINE Webhook 伺服器
 
