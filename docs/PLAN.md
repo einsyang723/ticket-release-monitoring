@@ -73,14 +73,15 @@
 
 ## Phase 5 — 監控迴圈與雙通道推播
 
-- [ ] `notify/base.py`:`Notifier` 抽象介面;`discord_notify.py`(Bot DM)與 `line_notify.py`(push message)各自實作
-- [ ] `notify/dispatcher.py`:依訂閱者的 `users.channel` 分派,任何單一收件者失敗不中斷整批發送,失敗記入 `notifications.status = 'failed'`
-- [ ] `scraper/main.py`:async 主迴圈 —— 讀取 active events → 輪詢(間隔含 ±20% 抖動)→ diff → 冷卻過濾 → 交 dispatcher 推播
-- [ ] 指數退避與連續失敗門檻(見 CLAUDE.md 爬蟲行為準則)
-- [ ] 推播訊息內容兩通道一致:場次、票區、時間、售票頁連結
-- [ ] logging:清票事件、各通道推播結果、爬蟲與 webhook 異常皆有清楚 log
+- [x] `notify/base.py`:`Notifier` 抽象介面;`discord_notify.py`(Bot DM)與 `line_notify.py`(push message)各自實作
+- [x] `notify/dispatcher.py`:依訂閱者的 `users.channel` 分派,任何單一收件者失敗不中斷整批發送,失敗記入 `notifications.status = 'failed'`
+- [x] `scraper/main.py`:async 主迴圈 —— 讀取 active events → 輪詢(間隔含 ±20% 抖動)→ diff → 冷卻過濾 → 交 dispatcher 推播(迴圈本體在 `scraper/loop.py`)
+- [x] 指數退避與連續失敗門檻(見 CLAUDE.md 爬蟲行為準則;達門檻停用 event 並記 CRITICAL log)
+- [x] 推播訊息內容兩通道一致:場次、票區、時間、售票頁連結
+- [x] logging:清票事件、各通道推播結果、爬蟲與 webhook 異常皆有清楚 log
 
 **驗收條件**:手動修改資料庫中的 `last_state` 模擬「售完 → 可購買」,監控迴圈能在下一輪偵測到,且 Discord 訂閱者收到 DM、LINE 訂閱者收到 push;冷卻期內不重複推播;其中一個通道故意設錯 token 時另一通道不受影響。
+> 完成摘要:監控迴圈、退避、分派器完成;以離線測試模擬「售完→可購買」驗證推播流程與單通道失敗隔離;**真實 DM/push 實測需開發者提供憑證手動驗收**。
 
 ## Phase 6 — 容器化與部署
 

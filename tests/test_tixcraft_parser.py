@@ -34,9 +34,7 @@ def test_parse_partial():
 
 def test_parse_section_names_are_clean():
     result = TixcraftScraper().parse(load("tixcraft_area_partial.html"))
-    for name in result:
-        assert "剩餘" not in name
-        assert "已售完" not in name
+    assert sorted(result) == ["紅2A區", "綠3F區", "黃2C區"]  # 不含價格與狀態文字
 
 
 def test_parse_title():

@@ -25,10 +25,15 @@ _SOLD_OUT_MARKERS = ("已售完", "售完", "sold out")
 _SUSPENDED_MARKERS = ("暫停", "suspend")
 _AVAILABLE_MARKERS = ("剩餘", "熱賣", "available", "remaining")
 
-# 票區文字內的價格與狀態尾綴,移除後留下票區名稱
-_NAME_NOISE = re.compile(
-    r"\s*[\d,]+\s*$|已售完|暫停販售|熱賣中|剩餘\s*\d+|Sold out|Available", re.IGNORECASE
-)
+# 票區文字內的狀態標記,先移除後再剝掉尾端價格,留下票區名稱
+_STATUS_NOISE = re.compile(r"已售完|暫停販售|熱賣中|剩餘\s*\d+|Sold out|Available", re.IGNORECASE)
+_TRAILING_PRICE = re.compile(r"\s*[\d,]+\s*$")
+
+
+def _clean_section_name(text: str) -> str:
+    """從票區文字移除狀態標記與尾端價格,取得票區名稱。"""
+    name = _STATUS_NOISE.sub("", text)
+    return _TRAILING_PRICE.sub("", name).strip()
 
 
 def is_valid_ticket_url(url: str) -> bool:
@@ -60,7 +65,7 @@ class TixcraftScraper(Scraper):
             text = li.get_text(" ", strip=True)
             if not text:
                 continue
-            name = _NAME_NOISE.sub("", text).strip()
+            name = _clean_section_name(text)
             if not name:
                 continue
             result[name] = self._classify(text, has_link=li.find("a") is not None)
